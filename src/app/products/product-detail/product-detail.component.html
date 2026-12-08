@@ -1,16 +1,16 @@
-<section style="max-width: 720px; margin: 24px auto; padding: 0 16px; font-family: sans-serif;">
-  <a routerLink="/products" style="display: inline-block; margin-bottom: 16px;">&larr; Back to Products</a>
+<section class="max-w-2xl mx-auto my-6 px-4">
+  <a routerLink="/products" class="inline-block mb-4 text-blue-600 hover:underline text-sm">&larr; Back to Products</a>
 
-  <p *ngIf="loading">Loading...</p>
-  <p *ngIf="errorMessage" style="color: #991b1b;">{{ errorMessage }}</p>
+  <p *ngIf="loading" class="text-sm text-gray-600">Loading...</p>
+  <p *ngIf="errorMessage" class="text-sm text-red-700">{{ errorMessage }}</p>
 
-  <div *ngIf="product" style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 16px;">
-    <h2 style="margin-top: 0;">{{ product.title }}</h2>
-    <p><strong>ID:</strong> {{ product.id }}</p>
-    <p><strong>Category:</strong> {{ product.category }}</p>
-    <p><strong>Price:</strong> ${{ product.price }}</p>
-    <p *ngIf="product.brand"><strong>Brand:</strong> {{ product.brand }}</p>
-    <p *ngIf="product.stock !== undefined"><strong>Stock:</strong> {{ product.stock }}</p>
-    <p>{{ product.description }}</p>
+  <div *ngIf="product" class="border border-gray-200 rounded-md p-4 space-y-2 text-sm">
+    <h2 class="text-xl font-bold text-gray-900">{{ product.title }}</h2>
+    <p><strong class="font-semibold">ID:</strong> {{ product.id }}</p>
+    <p><strong class="font-semibold">Category:</strong> {{ product.category }}</p>
+    <p><strong class="font-semibold">Price:</strong> ${{ product.price }}</p>
+    <p *ngIf="product.brand"><strong class="font-semibold">Brand:</strong> {{ product.brand }}</p>
+    <p *ngIf="product.stock !== undefined"><strong class="font-semibold">Stock:</strong> {{ product.stock }}</p>
+    <p class="text-gray-700 pt-1">{{ product.description }}</p>
   </div>
 </section>

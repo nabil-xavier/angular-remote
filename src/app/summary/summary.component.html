@@ -1,44 +1,44 @@
-<section style="max-width: 800px; margin: 24px auto; padding: 0 16px; font-family: sans-serif;">
-  <h2>Products Summary</h2>
+<section class="max-w-3xl mx-auto my-6 px-4">
+  <h2 class="text-xl font-bold text-gray-900 mb-4">Products Summary</h2>
 
-  <p *ngIf="loading">Loading summary...</p>
-  <p *ngIf="errorMessage" style="color: #991b1b;">{{ errorMessage }}</p>
+  <p *ngIf="loading" class="text-sm text-gray-600">Loading summary...</p>
+  <p *ngIf="errorMessage" class="text-sm text-red-700">{{ errorMessage }}</p>
 
   <div *ngIf="!loading && !errorMessage">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px;">
-      <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 14px;">
-        <div style="font-size: 12px; color: #6b7280;">Total Products</div>
-        <div style="font-size: 24px; font-weight: 700;">{{ totalProducts }}</div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="border border-gray-200 rounded-md p-3.5">
+        <div class="text-xs text-gray-500">Total Products</div>
+        <div class="text-2xl font-bold text-gray-900">{{ totalProducts }}</div>
       </div>
 
-      <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 14px;">
-        <div style="font-size: 12px; color: #6b7280;">Average Price</div>
-        <div style="font-size: 24px; font-weight: 700;">${{ averagePrice }}</div>
+      <div class="border border-gray-200 rounded-md p-3.5">
+        <div class="text-xs text-gray-500">Average Price</div>
+        <div class="text-2xl font-bold text-gray-900">${{ averagePrice }}</div>
       </div>
 
-      <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 14px;">
-        <div style="font-size: 12px; color: #6b7280;">Total Stock</div>
-        <div style="font-size: 24px; font-weight: 700;">{{ totalStock }}</div>
+      <div class="border border-gray-200 rounded-md p-3.5">
+        <div class="text-xs text-gray-500">Total Stock</div>
+        <div class="text-2xl font-bold text-gray-900">{{ totalStock }}</div>
       </div>
 
-      <div style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 14px;">
-        <div style="font-size: 12px; color: #6b7280;">Categories</div>
-        <div style="font-size: 24px; font-weight: 700;">{{ categories.length }}</div>
+      <div class="border border-gray-200 rounded-md p-3.5">
+        <div class="text-xs text-gray-500">Categories</div>
+        <div class="text-2xl font-bold text-gray-900">{{ categories.length }}</div>
       </div>
     </div>
 
-    <h3>By Category</h3>
-    <table style="width: 100%; border-collapse: collapse;">
+    <h3 class="text-base font-semibold text-gray-900 mb-2">By Category</h3>
+    <table class="w-full border-collapse text-sm">
       <thead>
-        <tr>
-          <th style="text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb;">Category</th>
-          <th style="text-align: right; padding: 8px; border-bottom: 1px solid #e5e7eb;">Count</th>
+        <tr class="border-b border-gray-200 text-gray-700">
+          <th class="text-left p-2">Category</th>
+          <th class="text-right p-2">Count</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let cat of categories">
-          <td style="padding: 8px; border-bottom: 1px solid #e5e7eb;">{{ cat.name }}</td>
-          <td style="padding: 8px; border-bottom: 1px solid #e5e7eb; text-align: right;">{{ cat.count }}</td>
+        <tr *ngFor="let cat of categories" class="border-b border-gray-200">
+          <td class="p-2">{{ cat.name }}</td>
+          <td class="p-2 text-right">{{ cat.count }}</td>
         </tr>
       </tbody>
     </table>

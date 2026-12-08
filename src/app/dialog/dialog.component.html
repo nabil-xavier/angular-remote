@@ -1,17 +1,31 @@
-<div class="dialog-backdrop" *ngIf="open" (click)="onClose()">
-  <div class="dialog-box" (click)="$event.stopPropagation()">
-    <header class="dialog-header">
-      <h3>{{ title }}</h3>
-      <button type="button" class="dialog-close" (click)="onClose()">&times;</button>
+<div class="fixed inset-0 bg-black/45 flex items-center justify-center z-50" *ngIf="open" (click)="onClose()">
+  <div class="bg-white rounded-lg w-11/12 max-w-md shadow-xl overflow-hidden" (click)="$event.stopPropagation()">
+    <header class="flex items-center justify-between px-4 py-3.5 border-b border-gray-200">
+      <h3 class="text-base font-semibold text-gray-900">{{ title }}</h3>
+      <button type="button" class="text-xl leading-none text-gray-500 hover:text-gray-800 cursor-pointer" (click)="onClose()">
+        &times;
+      </button>
     </header>
 
-    <div class="dialog-body">
+    <div class="p-4 text-sm text-gray-700">
       <p>{{ message }}</p>
     </div>
 
-    <footer class="dialog-footer">
-      <button type="button" class="btn btn-secondary" (click)="onClose()">{{ cancelText }}</button>
-      <button type="button" class="btn btn-primary" (click)="onConfirm()">{{ confirmText }}</button>
+    <footer class="flex justify-end gap-2 px-4 py-3 border-t border-gray-200">
+      <button
+        type="button"
+        class="px-3.5 py-2 rounded bg-gray-200 text-gray-900 font-semibold text-sm hover:bg-gray-300"
+        (click)="onClose()"
+      >
+        {{ cancelText }}
+      </button>
+      <button
+        type="button"
+        class="px-3.5 py-2 rounded bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700"
+        (click)="onConfirm()"
+      >
+        {{ confirmText }}
+      </button>
     </footer>
   </div>
 </div>

@@ -1,4 +1,5 @@
 import 'zone.js';
+import './styles.css';
 import {
   ApplicationRef,
   ComponentFactoryResolver,
