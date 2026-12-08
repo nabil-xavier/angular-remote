@@ -7,6 +7,10 @@ const routes: Routes = [
     loadChildren: () => import('./products/products.module').then((m) => m.ProductsModule),
   },
   {
+    path: 'summary',
+    loadChildren: () => import('./summary/summary.module').then((m) => m.SummaryModule),
+  },
+  {
     path: '',
     redirectTo: 'products',
     pathMatch: 'full',

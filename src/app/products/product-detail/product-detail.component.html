@@ -1,0 +1,16 @@
+<section style="max-width: 720px; margin: 24px auto; padding: 0 16px; font-family: sans-serif;">
+  <a routerLink="/products" style="display: inline-block; margin-bottom: 16px;">&larr; Back to Products</a>
+
+  <p *ngIf="loading">Loading...</p>
+  <p *ngIf="errorMessage" style="color: #991b1b;">{{ errorMessage }}</p>
+
+  <div *ngIf="product" style="border: 1px solid #e5e7eb; border-radius: 6px; padding: 16px;">
+    <h2 style="margin-top: 0;">{{ product.title }}</h2>
+    <p><strong>ID:</strong> {{ product.id }}</p>
+    <p><strong>Category:</strong> {{ product.category }}</p>
+    <p><strong>Price:</strong> ${{ product.price }}</p>
+    <p *ngIf="product.brand"><strong>Brand:</strong> {{ product.brand }}</p>
+    <p *ngIf="product.stock !== undefined"><strong>Stock:</strong> {{ product.stock }}</p>
+    <p>{{ product.description }}</p>
+  </div>
+</section>

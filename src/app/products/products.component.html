@@ -59,7 +59,7 @@
         <tr *ngFor="let product of products">
           <td>{{ product.id }}</td>
           <td>
-            <strong>{{ product.title }}</strong>
+            <a [routerLink]="['/products', toSlug(product)]"><strong>{{ product.title }}</strong></a>
             <div class="muted">{{ product.description }}</div>
           </td>
           <td>{{ product.category }}</td>

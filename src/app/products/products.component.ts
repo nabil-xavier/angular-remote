@@ -135,4 +135,12 @@ export class ProductsComponent implements OnInit {
       description: '',
     });
   }
+
+  toSlug(product: Product): string {
+    const slug = product.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+    return `${product.id}-${slug}`;
+  }
 }

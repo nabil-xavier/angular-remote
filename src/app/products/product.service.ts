@@ -13,6 +13,10 @@ export class ProductService {
     return this.http.get<ProductsResponse>(`${this.baseUrl}?limit=${limit}&skip=${skip}`);
   }
 
+  getProductById(id: number): Observable<Product> {
+    return this.http.get<Product>(`${this.baseUrl}/${id}`);
+  }
+
   createProduct(payload: ProductPayload): Observable<Product> {
     return this.http.post<Product>(`${this.baseUrl}/add`, payload);
   }
