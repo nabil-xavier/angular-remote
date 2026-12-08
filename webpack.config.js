@@ -26,10 +26,8 @@ module.exports = {
       name: "angularRemote",
       filename: "remoteEntry.js",
       exposes: {
-        "./ProductsModule": "./src/app/products/products.module.ts",
         "./Mount": "./src/mount.ts",
-        "./Dialog": "./src/app/dialog/dialog.component.ts",
-        "./DialogModule": "./src/app/dialog/dialog.module.ts",
+        "./Dialog": "./src/app/dialog/dialog.module.ts",
       },
     }),
     sharedMappings.getPlugin(),
